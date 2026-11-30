@@ -4,35 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>莊喻傑｜高中學生個人網站</title>
+
     <script>
-        const destinations = {
-            "#about": "about.html#about",
-            "#contact": "about.html#contact",
-            "#projects": "growth-track.html",
-            "#journey": "coding-journey.html"
-        };
-        if (destinations[location.hash]) {
-            location.replace(destinations[location.hash]);
-        }
+        const destinations = new Map([
+            ["#about", "about.html#about"],
+            ["#contact", "about.html#contact"],
+            ["#projects", "growth-track.html"],
+            ["#journey", "coding-journey.html"]
+        ]);
+        const destination = destinations.get(location.hash);
+        if (destination) location.replace(destination);
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+
     <style>
         body {
             background: #0f1419;
             color: #fff;
             font-family: Inter, "Noto Sans TC", sans-serif;
         }
+
         .nav-blur {
             background: rgba(15, 20, 25, .95);
             backdrop-filter: blur(8px);
         }
+
+        .danmaku-row {
+            position: relative;
+            height: 3rem;
+            overflow: hidden;
+        }
+
+        .danmaku-message {
+            position: absolute;
+            top: .5rem;
+            left: 100%;
+            width: max-content;
+            max-width: min(80vw, 32rem);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            color: #06d6a0;
+            animation: danmaku-slide 12s linear forwards;
+        }
+
+        #danmaku-stage[data-paused="true"] .danmaku-message {
+            animation-play-state: paused;
+        }
+
+        @keyframes danmaku-slide {
+            to {
+                transform: translateX(calc(-100% - var(--stage-width)));
+            }
+        }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-50 border-b border-gray-800 nav-blur">
         <nav aria-label="主要導覽" class="max-w-7xl mx-auto px-6 py-4 md:min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <a href="index.html" class="text-2xl font-bold tracking-tighter"><span class="text-[#06d6a0]">Z</span>HUANG.</a>
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                <span class="text-[#06d6a0]">Z</span>HUANG.
+            </a>
             <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                 <a href="index.html" aria-current="page" class="text-[#06d6a0] font-bold">首頁</a>
                 <a href="about.html" class="hover:text-[#06d6a0]">關於我</a>
@@ -42,26 +76,158 @@
         </nav>
     </header>
 
-    <main id="home" class="w-full max-w-7xl mx-auto px-6 py-20 flex flex-1 items-center min-h-[80vh]">
-        <div class="max-w-3xl">
-            <p class="text-[#06d6a0] font-mono mb-4 text-lg tracking-[0.3em] uppercase">Hi there! 👋</p>
-            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
-                莊喻傑<br>
-                <span class="text-gray-400 text-3xl md:text-6xl">高中學生 / 後端程式開發者</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-2xl mb-10">
-                從 Python 的程式啟蒙，到 C++、演算法、競賽與自主實作，我正在把學到的知識一步步變成真正能運作的作品。
-            </p>
-            <div class="flex flex-wrap gap-4">
-                <a href="about.html" class="bg-[#06d6a0] text-[#0f1419] px-8 py-4 rounded-lg font-bold hover:opacity-90">關於我</a>
-                <a href="growth-track.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">成長軌跡</a>
-                <a href="coding-journey.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">我的程式歷程</a>
+    <main class="flex-1">
+        <section id="home" class="w-full max-w-7xl mx-auto px-6 py-20 flex items-center min-h-[80vh]">
+            <div class="max-w-3xl">
+                <p class="text-[#06d6a0] font-mono mb-4 text-lg tracking-[0.3em] uppercase">
+                    Hi there! 👋
+                </p>
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
+                    莊喻傑<br>
+                    <span class="text-gray-400 text-3xl md:text-6xl">高中學生 / 後端程式開發者</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-2xl mb-10">
+                    從 Python 的程式啟蒙，到 C++、演算法、競賽與自主實作，我正在把學到的知識一步步變成真正能運作的作品。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="about.html" class="bg-[#06d6a0] text-[#0f1419] px-8 py-4 rounded-lg font-bold hover:opacity-90">關於我</a>
+                    <a href="growth-track.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">成長軌跡</a>
+                    <a href="coding-journey.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">我的程式歷程</a>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <section id="danmaku" aria-labelledby="danmaku-title" class="border-t border-gray-800 bg-[#0c1015]">
+            <div class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <h2 id="danmaku-title" class="text-3xl font-bold">首頁彈幕</h2>
+                    <button id="danmaku-toggle" type="button" aria-controls="danmaku-stage" class="rounded-lg border border-gray-700 px-4 py-2 text-sm hover:bg-gray-800">
+                        暫停彈幕
+                    </button>
+                </div>
+
+                <div id="danmaku-stage" aria-hidden="true" class="rounded-2xl border border-gray-800 bg-[#1a2027] py-4">
+                    <div class="danmaku-row"></div>
+                    <div class="danmaku-row"></div>
+                    <div class="danmaku-row"></div>
+                </div>
+
+                <p id="danmaku-status" role="status" class="mt-4 text-sm text-gray-400">正在載入彈幕…</p>
+                <p class="mt-6 text-gray-400">用 GitHub 登入後即可留言。留言會公開顯示，彈幕約一分鐘更新一次。</p>
+                <div id="github-comments" class="mt-4"></div>
+            </div>
+        </section>
     </main>
 
     <footer class="py-12 px-6 border-t border-gray-800 text-center text-gray-500 text-sm">
         © 2026 莊喻傑 Zhuang Yu-Jie. 學生個人作品集展示
     </footer>
+
+    <script>
+        (() => {
+            const repo = "hi54roger-oss/yujie";
+            const issueNumber = 0; // 改成你的留言用 Issue 編號，例如 7
+
+            const stage = document.getElementById("danmaku-stage");
+            const rows = Array.from(stage.querySelectorAll(".danmaku-row"));
+            const toggle = document.getElementById("danmaku-toggle");
+            const status = document.getElementById("danmaku-status");
+            const comments = document.getElementById("github-comments");
+
+            if (!Number.isInteger(issueNumber) || issueNumber < 1) {
+                status.textContent = "留言區尚未設定 Issue 編號。";
+                toggle.disabled = true;
+                return;
+            }
+
+            const issueUrl = `https://github.com/${repo}/issues/${issueNumber}`;
+            const apiUrl = `https://api.github.com/repos/${repo}/issues/${issueNumber}/comments?per_page=30&sort=created&direction=desc`;
+
+            const widget = document.createElement("script");
+            widget.src = "https://utteranc.es/client.js";
+            widget.setAttribute("repo", repo);
+            widget.setAttribute("issue-number", String(issueNumber));
+            widget.setAttribute("theme", "github-dark");
+            widget.crossOrigin = "anonymous";
+            widget.async = true;
+
+            const fallback = document.createElement("a");
+            fallback.href = issueUrl;
+            fallback.className = "inline-block mt-3 text-sm text-[#06d6a0] hover:underline";
+            fallback.textContent = "在 GitHub 查看完整留言";
+            comments.before(fallback);
+            comments.append(widget);
+
+            let messages = [];
+            let nextMessage = 0;
+            let nextRow = 0;
+            let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function updatePlayback() {
+                stage.dataset.paused = String(paused);
+                toggle.textContent = paused ? "播放彈幕" : "暫停彈幕";
+            }
+
+            toggle.addEventListener("click", () => {
+                paused = !paused;
+                updatePlayback();
+                if (!paused) showNextMessage();
+            });
+
+            function showNextMessage() {
+                if (paused || document.hidden || !messages.length) return;
+
+                const row = rows[nextRow];
+                if (row.firstElementChild) return;
+
+                const message = document.createElement("span");
+                message.className = "danmaku-message";
+                message.style.setProperty("--stage-width", `${row.clientWidth}px`);
+                message.textContent = messages[nextMessage];
+                message.addEventListener("animationend", () => message.remove(), { once: true });
+                row.append(message);
+
+                nextMessage = (nextMessage + 1) % messages.length;
+                nextRow = (nextRow + 1) % rows.length;
+            }
+
+            async function loadMessages() {
+                try {
+                    const response = await fetch(apiUrl, {
+                        headers: { Accept: "application/vnd.github+json" }
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                    const entries = await response.json();
+                    messages = entries.flatMap((entry) => {
+                        if (entry.user?.type === "Bot") return [];
+
+                        const body = (entry.body || "").replace(/\s+/g, " ").trim();
+                        if (!body) return [];
+
+                        const author = entry.user?.login || "GitHub 訪客";
+                        const preview = Array.from(body).slice(0, 100).join("");
+                        return [`${author}：${preview}`];
+                    });
+
+                    nextMessage = messages.length ? nextMessage % messages.length : 0;
+                    status.textContent = messages.length
+                        ? `輪播最近 ${messages.length} 則留言。`
+                        : "目前還沒有彈幕，歡迎留下第一則留言。";
+                } catch {
+                    status.textContent = messages.length
+                        ? "暫時無法更新，先播放已載入的留言。"
+                        : "暫時無法載入彈幕，可以到 GitHub 查看留言。";
+                }
+            }
+
+            updatePlayback();
+            loadMessages().then(showNextMessage);
+            setInterval(showNextMessage, 4200);
+            setInterval(() => {
+                if (!document.hidden) loadMessages();
+            }, 60000);
+        })();
+    </script>
 </body>
 </html>
