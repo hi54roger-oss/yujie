@@ -79,7 +79,6 @@
             from {
                 transform: translate(0, -50%);
             }
-
             to {
                 transform: translate(calc(-100% - var(--row-width)), -50%);
             }
@@ -192,73 +191,133 @@
             const refresh = document.getElementById("danmaku-refresh");
             const status = document.getElementById("danmaku-status");
 
-            let messages = [];
-            let messageIndex = 0;
-            let rowIndex = 0;
+            let commentsByAuthor = new Map();
+            let authorQueue = [];
+            let lastAuthor = null;
+            let lastRow = null;
+            let lastSnapshot = "";
             let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             let pendingRequest = null;
+            let timer;
 
-            function updatePlayback() {
-                stage.dataset.paused = String(paused);
-                toggle.textContent = paused ? "播放彈幕" : "暫停彈幕";
+            function randomIndex(length) {
+                return Math.floor(Math.random() * length);
+            }
+
+            function shuffle(items) {
+                for (let index = items.length - 1; index > 0; index -= 1) {
+                    const other = randomIndex(index + 1);
+                    [items[index], items[other]] = [items[other], items[index]];
+                }
+                return items;
+            }
+
+            function nextAuthor() {
+                if (authorQueue.length === 0) {
+                    authorQueue = shuffle(Array.from(commentsByAuthor.keys()));
+                    if (authorQueue.length > 1 && authorQueue[0] === lastAuthor) {
+                        const other = 1 + randomIndex(authorQueue.length - 1);
+                        [authorQueue[0], authorQueue[other]] = [authorQueue[other], authorQueue[0]];
+                    }
+                }
+                return authorQueue.shift();
             }
 
             function showNextMessage() {
-                if (paused || document.hidden || messages.length === 0) return;
+                if (paused || document.hidden || commentsByAuthor.size === 0) return;
 
-                const row = rows[rowIndex];
-                if (row.firstElementChild) return;
+                const emptyRows = rows.filter((row) => !row.firstElementChild);
+                if (emptyRows.length === 0) return;
+
+                const differentRows = emptyRows.filter((row) => row !== lastRow);
+                const availableRows = differentRows.length ? differentRows : emptyRows;
+                const row = availableRows[randomIndex(availableRows.length)];
+
+                const author = nextAuthor();
+                const queue = commentsByAuthor.get(author);
+                const text = queue.shift();
+                queue.push(text);
 
                 const message = document.createElement("span");
                 message.className = "danmaku-message";
-                message.textContent = messages[messageIndex];
+                message.textContent = `${author}：${text}`;
                 message.style.setProperty("--row-width", `${row.clientWidth}px`);
                 message.addEventListener("animationend", () => message.remove(), { once: true });
                 row.append(message);
 
-                messageIndex = (messageIndex + 1) % messages.length;
-                rowIndex = (rowIndex + 1) % rows.length;
+                lastAuthor = author;
+                lastRow = row;
             }
 
-            async function fetchComments(url) {
-                const response = await fetch(url, {
-                    headers: { Accept: "application/vnd.github+json" },
-                    cache: "no-cache"
-                });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                return response;
+            function scheduleNext() {
+                clearTimeout(timer);
+                if (paused || document.hidden || commentsByAuthor.size === 0) return;
+
+                const delay = 1300 + Math.random() * 2400;
+                timer = setTimeout(() => {
+                    showNextMessage();
+                    scheduleNext();
+                }, delay);
+            }
+
+            function updatePlayback() {
+                stage.dataset.paused = String(paused);
+                toggle.textContent = paused ? "播放彈幕" : "暫停彈幕";
+                scheduleNext();
             }
 
             async function updateMessages() {
                 try {
-                    const firstPage = await fetchComments(commentsUrl);
-                    const lastPageUrl = firstPage.headers.get("Link")
-                        ?.match(/<([^>]+)>;\s*rel="last"/)?.[1];
-                    const response = lastPageUrl ? await fetchComments(lastPageUrl) : firstPage;
-                    const entries = await response.json();
+                    const entries = [];
+                    let pageUrl = commentsUrl;
 
-                    const updated = entries
-                        .filter((entry) => entry.user?.type !== "Bot" && entry.body?.trim())
-                        .slice(-30)
-                        .reverse()
-                        .map((entry) => {
-                            const author = entry.user?.login || "GitHub 訪客";
-                            const body = entry.body.trim().replace(/\s+/g, " ");
-                            return `${author}：${Array.from(body).slice(0, 100).join("")}`;
+                    while (pageUrl) {
+                        const response = await fetch(pageUrl, {
+                            headers: { Accept: "application/vnd.github+json" },
+                            cache: "no-cache"
                         });
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-                    if (JSON.stringify(updated) !== JSON.stringify(messages)) {
-                        messages = updated;
-                        messageIndex = 0;
+                        const page = await response.json();
+                        entries.push(...page);
+                        pageUrl = response.headers.get("Link")
+                            ?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+                    }
+
+                    const messages = entries
+                        .filter((entry) => entry.user?.type !== "Bot" && entry.body?.trim())
+                        .map((entry) => [
+                            entry.user?.login || "GitHub 訪客",
+                            Array.from(entry.body.trim().replace(/\s+/g, " "))
+                                .slice(0, 100)
+                                .join("")
+                        ]);
+
+                    const snapshot = JSON.stringify(messages);
+                    if (snapshot !== lastSnapshot) {
+                        const grouped = new Map();
+                        for (const [author, text] of messages) {
+                            if (!grouped.has(author)) grouped.set(author, []);
+                            grouped.get(author).push(text);
+                        }
+                        for (const queue of grouped.values()) {
+                            shuffle(queue);
+                        }
+                        commentsByAuthor = grouped;
+                        authorQueue = [];
+                        lastSnapshot = snapshot;
                     }
 
                     status.textContent = messages.length
-                        ? `已載入 ${messages.length} 則公開留言。`
+                        ? `已載入 ${commentsByAuthor.size} 位訪客的 ${messages.length} 則公開留言。`
                         : "目前還沒有彈幕，歡迎留下第一則留言。";
+
+                    return true;
                 } catch {
-                    status.textContent = messages.length
+                    status.textContent = commentsByAuthor.size
                         ? "暫時無法更新，會繼續播放已載入的留言。"
                         : "暫時無法載入彈幕，可以從 GitHub 查看留言。";
+                    return false;
                 }
             }
 
@@ -274,29 +333,36 @@
             toggle.addEventListener("click", () => {
                 paused = !paused;
                 updatePlayback();
-                if (!paused) showNextMessage();
             });
 
             refresh.addEventListener("click", async () => {
                 refresh.disabled = true;
-                await loadMessages();
+                const loaded = await loadMessages();
                 refresh.disabled = false;
+                if (!loaded) return;
+
+                document.getElementById("home").scrollIntoView();
 
                 if (!paused) {
                     rows.forEach((row) => row.replaceChildren());
-                    messageIndex = 0;
-                    rowIndex = 0;
                     showNextMessage();
                 }
-
-                document.getElementById("home").scrollIntoView();
+                scheduleNext();
             });
 
+            document.addEventListener("visibilitychange", scheduleNext);
+
             updatePlayback();
-            loadMessages().then(showNextMessage);
-            setInterval(showNextMessage, 2200);
-            setInterval(() => {
-                if (!document.hidden) loadMessages();
+            loadMessages().then(() => {
+                showNextMessage();
+                scheduleNext();
+            });
+
+            setInterval(async () => {
+                if (document.hidden) return;
+                const wasEmpty = commentsByAuthor.size === 0;
+                await loadMessages();
+                if (wasEmpty) scheduleNext();
             }, 60000);
         })();
     </script>
