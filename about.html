@@ -28,19 +28,21 @@
                 <a href="about.html" aria-current="page" class="text-[#06d6a0] font-bold">關於我</a>
                 <a href="growth-track.html" class="hover:text-[#06d6a0]">成長軌跡</a>
                 <a href="coding-journey.html" class="hover:text-[#06d6a0]">我的程式歷程</a>
+                <a href="friends.html" class="hover:text-[#06d6a0]">友站</a>
             </div>
         </nav>
     </header>
 
     <main class="flex-1">
         <section id="about" class="scroll-mt-32 py-20 md:py-32 px-6 max-w-7xl mx-auto">
-            <div id="about-layout" class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                 <div id="portrait-frame" class="relative group hidden">
                     <div class="aspect-square bg-[#06d6a0] rounded-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500"></div>
                     <div class="absolute inset-0 bg-gray-800 rounded-2xl -rotate-3 overflow-hidden group-hover:rotate-0 transition-transform duration-500">
                         <img id="portrait" alt="莊喻傑的個人照片" class="w-full h-full object-cover">
                     </div>
                 </div>
+
                 <div id="about-copy" class="lg:col-span-2 max-w-3xl">
                     <h1 class="text-4xl font-bold mb-8 tracking-tight">關於我</h1>
                     <div class="space-y-6 text-gray-400 leading-relaxed text-lg">
@@ -77,8 +79,8 @@
 
     <script>
         async function loadOriginalPortrait() {
-            // 指向改版前的固定版本，更新首頁後仍可讀取原本的照片。
             const originalHome = "https://raw.githubusercontent.com/hi54roger-oss/yujie/0366716b86b70134c0ca6b409658510929517b81/index.html";
+
             try {
                 const response = await fetch(originalHome);
                 if (!response.ok) return;
@@ -91,13 +93,15 @@
                 portrait.addEventListener("load", () => {
                     document.getElementById("portrait-frame").classList.remove("hidden");
                     document.getElementById("about-copy").classList.remove("lg:col-span-2");
+
                     if (location.hash === "#contact") {
                         document.getElementById("contact").scrollIntoView({ behavior: "instant" });
                     }
                 }, { once: true });
+
                 portrait.src = photo[1];
             } catch {
-                // 照片暫時無法載入時，仍顯示自我介紹和聯絡方式。
+                // 照片無法載入時，仍顯示自我介紹和聯絡方式。
             }
         }
 
