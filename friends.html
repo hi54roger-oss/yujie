@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>友站｜莊喻傑</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+
     <style>
         body {
             background: #0f1419;
@@ -16,6 +18,22 @@
         .nav-blur {
             background: rgba(15, 20, 25, .95);
             backdrop-filter: blur(8px);
+        }
+
+        .form-field {
+            display: block;
+            width: 100%;
+            margin-top: .5rem;
+            padding: .75rem 1rem;
+            border: 1px solid #4b5563;
+            border-radius: .5rem;
+            background: #0f1419;
+            color: #fff;
+        }
+
+        .form-field:focus {
+            outline: 2px solid #06d6a0;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -41,7 +59,8 @@
         <div class="h-1 w-20 bg-[#06d6a0] mb-10"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <a href="https://baihu-tw.com/" class="flex items-start gap-4 rounded-2xl border border-gray-800 bg-[#1a2027] p-6 transition-colors hover:border-[#06d6a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#06d6a0]">
+            <a href="https://baihu-tw.com/"
+               class="flex items-start gap-4 rounded-2xl border border-gray-800 bg-[#1a2027] p-6 transition-colors hover:border-[#06d6a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#06d6a0]">
                 <img
                     src="https://baihu-tw.com/uploads/e485c11b3eaaf1b183f1c4f8c8c4f4ef.png"
                     alt=""
@@ -55,7 +74,8 @@
                 </div>
             </a>
 
-            <a href="https://me.potinglin.org/" class="flex items-start gap-4 rounded-2xl border border-gray-800 bg-[#1a2027] p-6 transition-colors hover:border-[#06d6a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#06d6a0]">
+            <a href="https://me.potinglin.org/"
+               class="flex items-start gap-4 rounded-2xl border border-gray-800 bg-[#1a2027] p-6 transition-colors hover:border-[#06d6a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#06d6a0]">
                 <img
                     src="https://me.potinglin.org/favicon.svg"
                     alt=""
@@ -69,6 +89,49 @@
                 </div>
             </a>
         </div>
+
+        <section id="friend-application" aria-labelledby="application-title" class="mt-16 max-w-3xl">
+            <h2 id="application-title" class="text-2xl font-bold mb-3">友站申請</h2>
+            <p class="text-gray-400 mb-6">四個欄位都要填寫。圖片請提供可公開開啟的網址。</p>
+
+            <form action="https://formsubmit.co/hi54roger@gmail.com"
+                  method="POST"
+                  class="rounded-2xl border border-gray-800 bg-[#1a2027] p-6 sm:p-8">
+                <input type="hidden" name="_subject" value="個人網站｜新的友站申請">
+                <input type="hidden" name="_next" value="https://hi54roger-oss.github.io/yujie/friends.html#friend-application">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="friend-name" class="font-medium">Name（網站名稱）</label>
+                        <input id="friend-name" name="name" type="text" class="form-field"
+                               placeholder="你的網站名稱" maxlength="80" required>
+                    </div>
+
+                    <div>
+                        <label for="friend-url" class="font-medium">URL（網站網址）</label>
+                        <input id="friend-url" name="url" type="url" class="form-field"
+                               placeholder="https://example.com/" required>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="friend-description" class="font-medium">Decs（網站簡介）</label>
+                        <textarea id="friend-description" name="decs" class="form-field"
+                                  placeholder="用一兩句話介紹你的網站" rows="3"
+                                  maxlength="200" required></textarea>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="friend-image" class="font-medium">Image（圖片網址）</label>
+                        <input id="friend-image" name="image" type="url" class="form-field"
+                               placeholder="https://example.com/logo.png" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="mt-6 rounded-lg bg-[#06d6a0] px-6 py-3 font-bold text-[#0f1419] hover:opacity-90">
+                    送出友站申請
+                </button>
+            </form>
+        </section>
     </main>
 
     <footer class="py-12 px-6 border-t border-gray-800 text-center text-gray-500 text-sm">
