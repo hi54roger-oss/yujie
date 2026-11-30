@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>關於我｜莊喻傑</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+    <style>
+        body {
+            background: #0f1419;
+            color: #fff;
+            font-family: Inter, "Noto Sans TC", sans-serif;
+        }
+        .nav-blur {
+            background: rgba(15, 20, 25, .95);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-50 border-b border-gray-800 nav-blur">
+        <nav aria-label="主要導覽" class="max-w-7xl mx-auto px-6 py-4 md:min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter"><span class="text-[#06d6a0]">Z</span>HUANG.</a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="index.html" class="hover:text-[#06d6a0]">首頁</a>
+                <a href="about.html" aria-current="page" class="text-[#06d6a0] font-bold">關於我</a>
+                <a href="growth-track.html" class="hover:text-[#06d6a0]">成長軌跡</a>
+                <a href="coding-journey.html" class="hover:text-[#06d6a0]">我的程式歷程</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1">
+        <section id="about" class="scroll-mt-32 py-20 md:py-32 px-6 max-w-7xl mx-auto">
+            <div id="about-layout" class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div id="portrait-frame" class="relative group hidden">
+                    <div class="aspect-square bg-[#06d6a0] rounded-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500"></div>
+                    <div class="absolute inset-0 bg-gray-800 rounded-2xl -rotate-3 overflow-hidden group-hover:rotate-0 transition-transform duration-500">
+                        <img id="portrait" alt="莊喻傑的個人照片" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div id="about-copy" class="lg:col-span-2 max-w-3xl">
+                    <h1 class="text-4xl font-bold mb-8 tracking-tight">關於我</h1>
+                    <div class="space-y-6 text-gray-400 leading-relaxed text-lg">
+                        <p>你好！我是莊喻傑，一位對程式設計充滿熱忱的高中學生。</p>
+                        <p>目前主要使用 C++，並持續學習演算法與系統實作。APCS 取得識讀第四級、實作第三級；在新北市數理及資訊能力競賽取得資訊科佳作。除了競賽，我也以 C++ 開發 Discord Bot《阿喵醬》，並規劃智慧城市自主專題。</p>
+                        <p>我相信程式設計不只是競賽成績，更重要的是能夠將所學應用到實際問題中。每一次挑戰都是成長的機會，我期待未來能不斷突破自己，也希望能與志同道合的人一起探索程式的無限可能。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="scroll-mt-32 py-20 md:py-32 px-6 bg-[#06d6a0] text-[#0f1419]">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8 tracking-tighter">聯絡方式</h2>
+                <p class="text-xl mb-12 opacity-80 max-w-2xl mx-auto">
+                    我正在尋找志同道合的夥伴或導師，如果你對我的學習歷程感興趣，歡迎隨時與我交流！
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-6">
+                    <a href="mailto:hi54roger@gmail.com" class="bg-[#0f1419] text-white px-6 sm:px-10 py-5 rounded-full font-bold hover:opacity-90">hi54roger@gmail.com</a>
+                    <a href="https://www.instagram.com/yuj.__1223" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="inline-flex text-3xl hover:opacity-70">
+                        <iconify-icon icon="lucide:instagram"></iconify-icon>
+                    </a>
+                    <a href="https://line.me/ti/p/Z2DUrnY8nK" target="_blank" rel="noopener noreferrer" aria-label="LINE" class="inline-flex text-3xl hover:opacity-70">
+                        <iconify-icon icon="fa-brands:line"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+        © 2026 莊喻傑 Zhuang Yu-Jie. 學生個人作品集展示
+    </footer>
+
+    <script>
+        async function loadOriginalPortrait() {
+            // 指向改版前的固定版本，更新首頁後仍可讀取原本的照片。
+            const originalHome = "https://raw.githubusercontent.com/hi54roger-oss/yujie/0366716b86b70134c0ca6b409658510929517b81/index.html";
+            try {
+                const response = await fetch(originalHome);
+                if (!response.ok) return;
+
+                const html = await response.text();
+                const photo = html.match(/<img\b[^>]*\bsrc="(data:image\/jpeg;base64,[A-Za-z0-9+/=]+)"/i);
+                if (!photo) return;
+
+                const portrait = document.getElementById("portrait");
+                portrait.addEventListener("load", () => {
+                    document.getElementById("portrait-frame").classList.remove("hidden");
+                    document.getElementById("about-copy").classList.remove("lg:col-span-2");
+                    if (location.hash === "#contact") {
+                        document.getElementById("contact").scrollIntoView({ behavior: "instant" });
+                    }
+                }, { once: true });
+                portrait.src = photo[1];
+            } catch {
+                // 照片暫時無法載入時，仍顯示自我介紹和聯絡方式。
+            }
+        }
+
+        loadOriginalPortrait();
+    </script>
+</body>
+</html>
