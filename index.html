@@ -79,6 +79,7 @@
             from {
                 transform: translate(0, -50%);
             }
+
             to {
                 transform: translate(calc(-100% - var(--row-width)), -50%);
             }
@@ -92,11 +93,13 @@
             <a href="index.html" class="text-2xl font-bold tracking-tighter">
                 <span class="text-[#06d6a0]">Z</span>HUANG.
             </a>
+
             <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                 <a href="index.html" aria-current="page" class="text-[#06d6a0] font-bold">首頁</a>
                 <a href="about.html" class="hover:text-[#06d6a0]">關於我</a>
                 <a href="growth-track.html" class="hover:text-[#06d6a0]">成長軌跡</a>
                 <a href="coding-journey.html" class="hover:text-[#06d6a0]">我的程式歷程</a>
+                <a href="friends.html" class="hover:text-[#06d6a0]">友站</a>
             </div>
         </nav>
     </header>
@@ -117,17 +120,21 @@
                     <p class="text-[#06d6a0] font-mono mb-4 text-lg tracking-[0.3em] uppercase">
                         Hi there! 👋
                     </p>
+
                     <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
                         莊喻傑<br>
                         <span class="text-gray-400 text-3xl md:text-6xl">高中學生 / 後端程式開發者</span>
                     </h1>
+
                     <p class="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-2xl mb-10">
                         從 Python 的程式啟蒙，到 C++、演算法、競賽與自主實作，我正在把學到的知識一步步變成真正能運作的作品。
                     </p>
+
                     <div class="flex flex-wrap gap-4">
                         <a href="about.html" class="bg-[#06d6a0] text-[#0f1419] px-8 py-4 rounded-lg font-bold hover:opacity-90">關於我</a>
                         <a href="growth-track.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">成長軌跡</a>
                         <a href="coding-journey.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">我的程式歷程</a>
+                        <a href="friends.html" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-800">友站</a>
                     </div>
                 </div>
             </div>
@@ -154,6 +161,7 @@
                 <p id="danmaku-status" role="status" class="text-sm text-gray-400">
                     正在載入彈幕…
                 </p>
+
                 <a href="https://github.com/hi54roger-oss/yujie/issues/1"
                    class="inline-block mt-3 text-sm text-[#06d6a0] hover:underline">
                     在 GitHub 查看或發送留言
@@ -273,12 +281,14 @@
                 refresh.disabled = true;
                 await loadMessages();
                 refresh.disabled = false;
+
                 if (!paused) {
                     rows.forEach((row) => row.replaceChildren());
                     messageIndex = 0;
                     rowIndex = 0;
                     showNextMessage();
                 }
+
                 document.getElementById("home").scrollIntoView();
             });
 
