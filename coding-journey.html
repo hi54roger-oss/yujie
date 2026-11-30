@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>我的程式歷程｜莊喻傑</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+    <style>
+        body {
+            background: #0f1419;
+            color: #fff;
+            font-family: Inter, "Noto Sans TC", sans-serif;
+        }
+        .nav-blur {
+            background: rgba(15, 20, 25, .95);
+            backdrop-filter: blur(8px);
+        }
+        .milestone {
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            border: 1px solid #1f2937;
+            border-radius: 2.5rem;
+            background: #1a2027;
+            transition: border-color .3s, box-shadow .3s, transform .3s;
+        }
+        .milestone:hover, .milestone:focus-visible {
+            border-color: #06d6a0;
+            box-shadow: 0 0 30px rgba(6, 214, 160, .1);
+            transform: translateY(-.5rem);
+        }
+        .year {
+            align-self: flex-start;
+            margin-bottom: 1rem;
+            padding: .25rem .75rem;
+            border-radius: 9999px;
+            background: #06d6a0;
+            color: #0f1419;
+            font-size: .625rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .tags span {
+            padding: .125rem .5rem;
+            background: #1f2937;
+            color: #06d6a0;
+            border-radius: 9999px;
+            font-size: .625rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-50 border-b border-gray-800 nav-blur">
+        <nav aria-label="主要導覽" class="max-w-7xl mx-auto px-6 py-4 md:min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter"><span class="text-[#06d6a0]">Z</span>HUANG.</a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="index.html" class="hover:text-[#06d6a0]">首頁</a>
+                <a href="about.html" class="hover:text-[#06d6a0]">關於我</a>
+                <a href="growth-track.html" class="hover:text-[#06d6a0]">成長軌跡</a>
+                <a href="coding-journey.html" aria-current="page" class="text-[#06d6a0] font-bold">我的程式歷程</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="journey" class="flex-1 py-20 md:py-32 bg-[#0c1015]">
+        <div class="px-6 max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <h1 class="text-3xl font-bold mb-4">我的程式歷程</h1>
+                <div class="h-1 w-20 bg-[#06d6a0] mx-auto mb-4"></div>
+                <p class="text-gray-400">紀錄學習路上的重要里程碑與成就</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="python.html" class="milestone">
+                    <span class="year">2022</span>
+                    <h2 class="text-xl font-bold mb-3">Python 遊戲開發初體驗</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">國中時期的程式啟蒙。完成 Flappy Bird，第一次把程式寫成可以操作的遊戲。</p>
+                    <div class="tags"><span>Python</span><span>Game</span></div>
+                </a>
+
+                <a href="ncku-ai.html" class="milestone">
+                    <span class="year">2024</span>
+                    <h2 class="text-xl font-bold mb-3">成大 AI 人才研修班</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">2024 年參加第 14 期 AI 人才研修班，接觸機器學習、神經網路與資料預處理。</p>
+                    <div class="tags"><span>AI</span><span>NCKU</span></div>
+                </a>
+
+                <a href="aiot.html" class="milestone">
+                    <span class="year">2024.03</span>
+                    <h2 class="text-xl font-bold mb-3">高師大 AIoT 線上課程</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">2024 年接觸 IoT、AI 整合、邊緣運算與資料分析，認識 AIoT 的應用方式。</p>
+                    <div class="tags"><span>AIoT</span><span>NKNU</span></div>
+                </a>
+
+                <a href="competition.html" class="milestone">
+                    <span class="year">2025</span>
+                    <h2 class="text-xl font-bold mb-3">數理與資訊競賽</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">從校內第一名到校外佳作，在競賽中培養解題能力，也學會面對自己的不足。</p>
+                    <div class="tags"><span>競賽</span><span>C++</span><span>演算法</span></div>
+                </a>
+
+                <a href="apcs.html" class="milestone">
+                    <span class="year">2025 - 2026</span>
+                    <h2 class="text-xl font-bold mb-3">APCS 學習歷程</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">從初次挑戰、第一次改版的挫折，到從中級一步一步提升，最後取得識讀第四級、實作第三級的成績。</p>
+                    <div class="tags"><span>APCS</span><span>C++</span><span>演算法</span></div>
+                </a>
+
+                <a href="dcbot.html" class="milestone">
+                    <span class="year">2026</span>
+                    <h2 class="text-xl font-bold mb-3">阿喵醬｜C++ / DPP 專案</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">使用 C++、DPP 與 Discord API 開發 Discord Bot，整合 AI 對話、ICMP 網路測試、SQLite 與互動功能。</p>
+                    <div class="tags"><span>C++</span><span>AI</span></div>
+                </a>
+
+                <a href="ai-security-nthu.html" class="milestone">
+                    <span class="year">2026</span>
+                    <h2 class="text-xl font-bold mb-3">清大 AI 體驗營</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">從 LLM、AI Coding 到 Linux，開始理解 AI 工具、Agent 與系統環境如何共同影響程式開發。</p>
+                    <div class="tags"><span>AI</span><span>Linux</span><span>Cybersecurity</span></div>
+                </a>
+
+                <a href="smartcity.html" class="milestone">
+                    <span class="year">2026</span>
+                    <h2 class="text-xl font-bold mb-3">智慧城市｜臺北交通策略研究</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">受到清大 AI 體驗營啟發，使用 OpenAI Codex 輔助，以 C++ 開發臺北交通壅塞分析與改善策略專案。</p>
+                    <div class="tags"><span>C++</span><span>Codex</span><span>智慧城市</span></div>
+                </a>
+
+                <a href="cpe.html" class="milestone">
+                    <span class="year">2026</span>
+                    <h2 class="text-xl font-bold mb-3">CPE 程式能力檢定</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">首次參加 CPE 程式能力檢定，成功解出兩題，從實戰中累積解題經驗並反思輸入處理細節。</p>
+                    <div class="tags"><span>CPE</span><span>C++</span><span>解題</span></div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 px-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+        © 2026 莊喻傑 Zhuang Yu-Jie. 學生個人作品集展示
+    </footer>
+</body>
+</html>
