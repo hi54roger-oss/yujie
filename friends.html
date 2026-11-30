@@ -12,12 +12,14 @@
             color: #fff;
             font-family: Inter, "Noto Sans TC", sans-serif;
         }
+
         .nav-blur {
             background: rgba(15, 20, 25, .95);
             backdrop-filter: blur(8px);
         }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-50 border-b border-gray-800 nav-blur">
         <nav aria-label="主要導覽" class="max-w-7xl mx-auto px-6 py-4 md:min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -39,15 +41,33 @@
         <div class="h-1 w-20 bg-[#06d6a0] mb-10"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <p class="text-gray-400">目前還沒有友站。</p>
-
-            <!-- 有友站後，刪除上面的提示。複製下方卡片到註解外，
-                 再填入網站網址、名稱和簡介。每個友站用一張卡片。
-            <a href="https://example.com/" class="block rounded-2xl border border-gray-800 bg-[#1a2027] p-6 hover:border-[#06d6a0] transition-colors">
-                <h2 class="text-xl font-bold mb-2">友站名稱</h2>
-                <p class="text-sm text-gray-400">友站簡介</p>
+            <a href="https://baihu-tw.com/" class="flex items-start gap-4 rounded-2xl border border-gray-800 bg-[#1a2027] p-6 transition-colors hover:border-[#06d6a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#06d6a0]">
+                <img
+                    src="https://baihu-tw.com/uploads/e485c11b3eaaf1b183f1c4f8c8c4f4ef.png"
+                    alt=""
+                    width="56"
+                    height="56"
+                    class="h-14 w-14 shrink-0 rounded-xl bg-gray-800 object-cover"
+                >
+                <div class="min-w-0">
+                    <h2 class="text-xl font-bold mb-2">baihu</h2>
+                    <p class="text-sm leading-relaxed text-gray-400">我這一生如鋁箔餅你說我能走到對岸嗎</p>
+                </div>
             </a>
-            -->
+
+            <a href="https://me.potinglin.org/" class="flex items-start gap-4 rounded-2xl border border-gray-800 bg-[#1a2027] p-6 transition-colors hover:border-[#06d6a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#06d6a0]">
+                <img
+                    src="https://me.potinglin.org/favicon.svg"
+                    alt=""
+                    width="56"
+                    height="56"
+                    class="h-14 w-14 shrink-0 rounded-xl bg-gray-800 object-contain p-1"
+                >
+                <div class="min-w-0">
+                    <h2 class="text-xl font-bold mb-2">柏T</h2>
+                    <p class="text-sm leading-relaxed text-gray-400">因為開玩笑被DC封號的傻B</p>
+                </div>
+            </a>
         </div>
     </main>
 
