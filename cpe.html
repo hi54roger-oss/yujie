@@ -31,35 +31,44 @@
     }
     main section:last-of-type .footer-home:hover { border-color:#06d6a0; color:#06d6a0; background:transparent; }
   </style>
- </head>
+ <style>
+#detail-header{position:sticky;top:0;z-index:50;background:#0f1419f2;border-bottom:1px solid #1f2937;backdrop-filter:blur(8px)}
+#detail-header nav{min-height:80px;max-width:1280px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+#detail-header nav>a{font-size:24px;font-weight:700;letter-spacing:-.05em}
+#detail-header nav>div{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:500}
+#detail-header a{text-decoration:none;color:#fff}
+#detail-header span,#detail-header a:hover,#detail-header a[data-parent]{color:#06d6a0}
+#detail-header a[data-parent]{font-weight:700}
+main .detail-intro{box-sizing:border-box;width:100%;max-width:1280px;margin:0 auto;padding:64px 24px 42px;text-align:left;background:transparent}
+main .detail-intro>.wrap,main .detail-intro>.px-6{padding-inline:0}
+main .detail-intro h1{font-size:clamp(2.25rem,5vw,3rem);line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:0 0 16px}
+main .detail-intro h1::after{content:"";display:block;width:80px;height:4px;margin-top:16px;background:#06d6a0}
+main .detail-intro .detail-back{position:relative;display:inline-block;margin-bottom:32px;color:#06d6a0;font-weight:500}
+main .detail-intro .detail-links{position:relative;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;color:#06d6a0;font-size:14px}
+main .detail-intro a:hover{text-decoration:underline}
+main [id]{scroll-margin-top:120px}
+@media(min-width:768px){main .detail-intro{padding-top:96px}}
+</style>
+</head>
  <body>
-  <header>
-   <nav class="wrap">
-    <a class="brand" href="index.html"><span class="accent">Z</span>HUANG.</a>
-    <div class="navlinks">
-     <a href="index.html">
-      回首頁
-     </a>
-     <a href="#overview">
-      參加動機
-     </a>
-     <a href="#exam">
-      應試紀錄
-     </a>
-     <a href="#lessons">
-      學習反思
-     </a>
-     <a href="#next">
-      後續目標
-     </a>
-     <a class="contact" href="index.html#contact">
-      聯絡我
-     </a>
-    </div>
-   </nav>
-  </header>
+  <header id="detail-header" class="sticky top-0 z-50 border-b border-gray-800 nav-blur">
+        <nav aria-label="主要導覽"
+             class="max-w-7xl mx-auto px-6 py-4 md:min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                <span class="text-[#06d6a0]">Z</span>HUANG.
+            </a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="index.html" class="hover:text-[#06d6a0]">首頁</a>
+                <a href="about.html" class="hover:text-[#06d6a0]">關於我</a>
+                <a href="growth-track.html" class="hover:text-[#06d6a0]">成長軌跡</a>
+                <a href="coding-journey.html" data-parent class="hover:text-[#06d6a0]">我的程式歷程</a>
+                <a href="friends.html" class="hover:text-[#06d6a0]">友站</a>
+            </div>
+        </nav>
+    </header>
   <main>
-   <section class="hero">
+   <section class="detail-intro hero">
+        <a class="detail-back" href="coding-journey.html">← 回到我的程式歷程</a>
     <div class="wrap">
      <div class="eyebrow">
       LEARNING JOURNEY / CPE
@@ -85,7 +94,19 @@
       </span>
      </div>
     </div>
-   </section>
+
+        <div class="detail-links"><a href="#overview">
+      參加動機
+     </a> <a href="#exam">
+      應試紀錄
+     </a> <a href="#lessons">
+      學習反思
+     </a> <a href="#next">
+      後續目標
+     </a> <a href="index.html#contact">
+      聯絡我
+     </a></div>
+</section>
    <section class="section" id="overview">
     <div class="wrap">
      <h2>
