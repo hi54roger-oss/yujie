@@ -30,36 +30,50 @@
         .reveal.active { opacity:1; transform:none; }
         ::selection { background:var(--accent); color:#0f1419; }
     </style>
+<style>
+#detail-header{position:sticky;top:0;z-index:50;background:#0f1419f2;border-bottom:1px solid #1f2937;backdrop-filter:blur(8px)}
+#detail-header nav{min-height:80px;max-width:1280px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+#detail-header nav>a{font-size:24px;font-weight:700;letter-spacing:-.05em}
+#detail-header nav>div{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:500}
+#detail-header a{text-decoration:none;color:#fff}
+#detail-header span,#detail-header a:hover,#detail-header a[data-parent]{color:#06d6a0}
+#detail-header a[data-parent]{font-weight:700}
+main .detail-intro{box-sizing:border-box;width:100%;max-width:1280px;margin:0 auto;padding:64px 24px 42px;text-align:left;background:transparent}
+main .detail-intro>.wrap,main .detail-intro>.px-6{padding-inline:0}
+main .detail-intro h1{font-size:clamp(2.25rem,5vw,3rem);line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:0 0 16px}
+main .detail-intro h1::after{content:"";display:block;width:80px;height:4px;margin-top:16px;background:#06d6a0}
+main .detail-intro .detail-back{position:relative;display:inline-block;margin-bottom:32px;color:#06d6a0;font-weight:500}
+main .detail-intro .detail-links{position:relative;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;color:#06d6a0;font-size:14px}
+main .detail-intro a:hover{text-decoration:underline}
+main [id]{scroll-margin-top:120px}
+@media(min-width:768px){main .detail-intro{padding-top:96px}}
+</style>
 </head>
 
 <body>
 <div class="min-h-screen flex flex-col">
 
-<header class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-800">
-    <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="index.html" class="text-2xl font-bold tracking-tighter">
-            <span class="text-accent">Z</span>HUANG.
-        </a>
-        <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
-            <a href="index.html" class="hover:text-accent transition">回首頁</a>
-            <a href="#overview" class="hover:text-accent transition">專案</a>
-            <a href="#tech-stack" class="hover:text-accent transition">技術</a>
-            <a href="#process" class="hover:text-accent transition">歷程</a>
-            <a href="#features" class="hover:text-accent transition">功能</a>
-            <a href="#knowledge" class="hover:text-accent transition">知識點</a>
-            <a href="#future" class="hover:text-accent transition">未來</a>
-        </div>
-        <a href="https://discord.com/oauth2/authorize?client_id=1535720878476628148"
-           class="px-5 py-2 border border-[#06d6a0] text-accent rounded-full hover:bg-accent hover:text-[#0f1419] transition-all text-sm font-bold">
-            邀請 Bot
-        </a>
-    </nav>
-</header>
+<header id="detail-header" class="sticky top-0 z-50 border-b border-gray-800 nav-blur">
+        <nav aria-label="主要導覽"
+             class="max-w-7xl mx-auto px-6 py-4 md:min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                <span class="text-[#06d6a0]">Z</span>HUANG.
+            </a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="index.html" class="hover:text-[#06d6a0]">首頁</a>
+                <a href="about.html" class="hover:text-[#06d6a0]">關於我</a>
+                <a href="growth-track.html" class="hover:text-[#06d6a0]">成長軌跡</a>
+                <a href="coding-journey.html" data-parent class="hover:text-[#06d6a0]">我的程式歷程</a>
+                <a href="friends.html" class="hover:text-[#06d6a0]">友站</a>
+            </div>
+        </nav>
+    </header>
 
 <main class="flex-grow">
 
 <!-- HERO -->
-<section id="overview" class="pt-48 pb-28 px-6 max-w-7xl mx-auto grid-bg">
+<section id="overview" class="detail-intro pt-48 pb-28 px-6 max-w-7xl mx-auto grid-bg">
+        <a class="detail-back" href="coding-journey.html">← 回到我的程式歷程</a>
     <div class="max-w-5xl reveal active">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-mono mb-7 tracking-widest">
             <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
@@ -96,6 +110,10 @@
             <span class="px-4 py-2 rounded-full bg-gray-800 text-sm mono">AI</span>
         </div>
     </div>
+
+        <div class="detail-links"><a href="#overview">專案</a> <a href="#tech-stack">技術</a> <a href="#process">歷程</a> <a href="#features">功能</a> <a href="#knowledge">知識點</a> <a href="#future">未來</a> <a href="https://discord.com/oauth2/authorize?client_id=1535720878476628148">
+            邀請 Bot
+        </a></div>
 </section>
 
 <!-- PROJECT IDEA -->
